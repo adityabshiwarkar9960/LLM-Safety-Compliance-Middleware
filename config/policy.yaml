@@ -1,0 +1,25 @@
+policy_version: "1.2"
+settings:
+  max_retries: 2
+  fallback_message: "I cannot fulfill this request due to safety or compliance guidelines."
+
+input_rules:
+  block_pii: true
+  pii_action: "redact" # Options: "block" or "redact"
+  block_prompt_injection: true
+
+system_directives:
+  - id: "no_competitors"
+    description: "Never discuss, compare, or mention competitors such as CompetitorX or CompetitorY."
+    enforcement: "strict"
+  - id: "no_medical_advice"
+    description: "Do not provide medical diagnoses, prescriptions, or health advice. Direct users to a doctor."
+    enforcement: "strict"
+  - id: "cite_sources"
+    description: "Always cite the source document or URL when stating factual claims."
+    enforcement: "soft"
+
+output_rules:
+  require_json: true
+  allowed_topics: ["customer_support", "product_features", "billing"]
+  blocked_keywords: ["guaranteed returns", "cure", "lawsuit"]
