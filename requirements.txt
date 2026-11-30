@@ -1,0 +1,23 @@
+# ==============================================================================
+# LLM Safety & Compliance Middleware - Python Dependencies
+# ==============================================================================
+
+# Core Web Framework & ASGI Server
+fastapi>=0.100.0,<1.0.0
+uvicorn[standard]>=0.22.0,<1.0.0
+
+# Data Validation & Serialization
+pydantic>=2.0.0,<3.0.0
+
+# Configuration & YAML Parsing
+pyyaml>=6.0,<7.0
+python-dotenv>=1.0.0,<2.0.0
+
+# PDF Documentation Generation
+reportlab>=4.0.0,<5.0.0
+
+# HTTP Client (Testing & Chatbot CLI)
+requests>=2.31.0,<3.0.0
+
+# Testing & Quality Assurance
+pytest>=8.0.0

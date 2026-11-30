@@ -5,6 +5,14 @@ import json
 import os
 from pathlib import Path
 from contextlib import asynccontextmanager
+
+# Load environment variables from .env file if available
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from guardrails.policy_engine import PolicyEngine
 from guardrails.input_guard import InputGuard
 from guardrails.output_guard import OutputGuard
@@ -178,6 +186,7 @@ async def reload_policy():
 if __name__ == "__main__":
     import uvicorn
     import os
+    host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", 8000))
-    print(f"\nStarting server on http://127.0.0.1:{port} ...", flush=True)
-    uvicorn.run("main:app", host="127.0.0.1", port=port, reload=True)
+    print(f"\nStarting server on http://{host}:{port} ...", flush=True)
+    uvicorn.run("main:app", host=host, port=port, reload=True)

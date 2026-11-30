@@ -7,8 +7,9 @@ DEFAULT_POLICY_PATH = Path(__file__).resolve().parent.parent / "config" / "polic
 
 class PolicyEngine:
     def __init__(self, policy_path: Optional[str] = None):
-        if policy_path:
-            p = Path(policy_path)
+        target_path = policy_path or os.environ.get("POLICY_FILE_PATH")
+        if target_path:
+            p = Path(target_path)
             self.policy_path = str(p if p.is_absolute() else (Path.cwd() / p))
             if not os.path.exists(self.policy_path) and DEFAULT_POLICY_PATH.exists():
                 self.policy_path = str(DEFAULT_POLICY_PATH)
